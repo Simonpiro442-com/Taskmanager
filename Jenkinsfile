@@ -58,15 +58,8 @@ pipeline {
         }
 
         stage('Test') {
-            when {
-                expression {
-                    params.RUN_TESTS
-                }
-            }
-
             steps {
-                echo 'Running automated tests'
-                sh './gradlew test'
+                runTests()
             }
         }
 
